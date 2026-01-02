@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscrição SG</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: #1c1c1c;
+      padding: 25px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 0 10px #000;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #5865F2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #4752c4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Inscrição SG</h2>
+
+    <input type="text" id="nick" placeholder="Seu nick do SG" required>
+    <input type="text" id="discordId" placeholder="Seu ID do Discord" required>
+
+    <button onclick="enviar()">Enviar Insc</button>
+  </div>
+
+  <script>
+    function enviar() {
+      const nick = document.getElementById("nick").value;
+      const discordId = document.getElementById("discordId").value;
+
+      if (!nick || !discordId) {
+        alert("Preencha todos os campos!");
+        return;
+      }
+
+      const webhookURL = "https://canary.discord.com/api/webhooks/1456781468280815718/j7N_zH0fw38NPfIkRKajAYe8HfMWQctwO5X9u_UXw8GijksVCZd1OBXnZOND0n8ycdp_";
+
+      const mensagem = {
+        content: `<@${discordId}>\n📌 **Nova Inscrição SG**\n👤 Nick SG: **${nick}**\n🆔 Discord ID: **${discordId}**`
+      };
+
+      fetch(webhookURL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(mensagem)
+      })
+      .then(() => {
+        alert("Inscrição enviada com sucesso!");
+        document.getElementById("nick").value = "";
+        document.getElementById("discordId").value = "";
+      })
+      .catch(() => {
+        alert("Erro ao enviar inscrição.");
+      });
+    }
+  </script>
+
+</body>
+</html>
